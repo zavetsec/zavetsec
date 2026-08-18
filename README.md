@@ -39,11 +39,6 @@
 
 Detection, triage, hardening and forensics. Built for SOC/DFIR work in real environments.
 
-### Endpoint Monitoring & DLP
-
-| Tool | Platform | Capability |
-|------|----------|------------|
-| [**ZavetSec-DLP**](https://github.com/zavetsec/zavetsec-dlp) | Windows / .NET 8 | `Endpoint activity monitoring • keylogger • screenshots • clipboard • USB • DNS • network • web dashboard • EN/RU` |
 
 ### SOC / DFIR / Hardening
 
@@ -60,7 +55,6 @@ Detection, triage, hardening and forensics. Built for SOC/DFIR work in real envi
 | [**ZavetSec-NetworkConnections**](https://github.com/zavetsec/ZavetSec-NetworkConnections) | Windows / PS 5.1 | `Live connections • GeoIP • process context • risk` |
 | [**ZavetSec-BrowserHistory**](https://github.com/zavetsec/ZavetSec-BrowserHistory) | Windows / PS 5.1 | `Browser forensics • all users • all browsers` |
 | [**Invoke-MBHashCheck**](https://github.com/zavetsec/Invoke-MBHashCheck) | Windows / PS 5.1 | `Hash lookup • MalwareBazaar • ThreatFox` |
-| [**ZavetSec-Vault**](https://github.com/zavetsec/ZavetSec-Vault) | Any browser | `Offline password manager • AES-256-GCM • no cloud` |
 
 ### SOC Operations & Metrics
 
@@ -148,7 +142,6 @@ Everything ZavetSec ships — tools and references alike — shares one output f
 
 ```
 BLUE — Defensive Tooling
-  Endpoint Monitoring   ZavetSec-DLP
   Windows Triage        Invoke-ZavetSecTriage
   Event Log Hunting     ZavetSec-EVTXHunter
   Email / Phishing      ZavetSec-MailInspector
@@ -161,7 +154,6 @@ BLUE — Defensive Tooling
   SOC Metrics / SLA     SOCMetrics
   Hardening (Windows)   ZavetSec-Harden-Windows
   Hardening (Ubuntu)    ZavetSec-Harden-Ubuntu
-  Secure Storage        ZavetSec-Vault
   Personal OPSEC        opsec-checklist
 
 BLUE — Frameworks & References

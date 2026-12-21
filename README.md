@@ -28,7 +28,7 @@
 | 🛡️ | [**ZavetSec-Harden**](https://github.com/zavetsec/ZavetSec-Harden) | Windows hardening: 130+ controls, audit → apply → rollback, backup before every change, EN/RU report |
 | 🔎 | [**ZavetSec-EVTXHunter**](https://github.com/zavetsec/ZavetSec-EVTXHunter) | Event-log threat hunting: 61 rules, 10 attack chains, entity risk scoring, offline or live |
 | ✉️ | [**ZavetSec-MailInspector**](https://github.com/zavetsec/ZavetSec-MailInspector) | Phishing triage for `.eml` / `.msg`: SPF/DKIM/DMARC, URLs, attachments, QR codes, archives |
-| 🧰 | [**Invoke-ZavetSecTriage**](https://github.com/zavetsec/Invoke-ZavetSecTriage) | Live Windows forensics: 17 modules, MITRE-mapped findings, one HTML report |
+| 🧰 | [**Invoke-ZavetSecTriage**](https://github.com/zavetsec/Invoke-ZavetSecTriage) | Live Windows forensics: 19 modules, connection risk scoring, MalwareBazaar + ThreatFox with live C2 match, one HTML report |
 
 ---
 
@@ -36,7 +36,7 @@
 
 - **Purple by design:** attack techniques paired with the telemetry and detections that expose them
 - **Single file:** one script or one HTML page, run and done
-- **Offline by default:** online lookups run only on an explicit switch (`-GeoIP`, `-OnlineOui`, `--online`), or in a tool whose whole job is one (Invoke-MBHashCheck)
+- **Offline by default:** online lookups run only on an explicit switch (`-GeoIP`, `-HashLookup`, `-OnlineOui`, `--online`), or in a tool whose whole job is one (Invoke-MBHashCheck)
 - **Self-contained reports:** one HTML file, no CDN, no web fonts, no external requests; CI fails if a report tries to load anything
 - **Reversible where it matters:** hardening tools back up before they change and roll back on request
 - **Checked on every push:** PowerShell 5.1 parser + PSScriptAnalyzer, ShellCheck, Ruff
@@ -49,15 +49,14 @@
 
 | Tool | Platform | Capability |
 |------|----------|------------|
-| [**Invoke-ZavetSecTriage**](https://github.com/zavetsec/Invoke-ZavetSecTriage) | Windows / PS 5.1 | `DFIR triage • 17 modules • MITRE ATT&CK` |
+| [**Invoke-ZavetSecTriage**](https://github.com/zavetsec/Invoke-ZavetSecTriage) | Windows / PS 5.1 | `DFIR triage • 19 modules • connection risk • opt-in hash intel • MITRE ATT&CK` |
 | [**ZavetSec-EVTXHunter**](https://github.com/zavetsec/ZavetSec-EVTXHunter) | Windows / PS 5.1 | `EVTX threat hunting • file & live • 61 rules / 10 chains • entity risk scoring` |
 | [**ZavetSec-MailInspector**](https://github.com/zavetsec/ZavetSec-MailInspector) | Any / Python 3.8+ | `.eml / .msg • SPF/DKIM/DMARC • URLs + attachments • quishing (QR) • recursive archives • RU/EN` |
 | [**ZLT**](https://github.com/zavetsec/ZLT) | Linux / Bash | `Linux triage • 13 modules • 42 rules • single command` |
 | [**Invoke-ADSecurityAudit**](https://github.com/zavetsec/Invoke-ADSecurityAudit) | Windows / PS 5.1 | `Active Directory audit • read-only • findings • remediation` |
-| [**ZavetSec-NetworkConnections**](https://github.com/zavetsec/ZavetSec-NetworkConnections) | Windows / PS 5.1 | `Live connections • process context • LOLBin + DNS indicators • optional GeoIP` |
 | [**ZavetSec-BrowserHistory**](https://github.com/zavetsec/ZavetSec-BrowserHistory) | Windows / PS 5.1 | `Browser forensics • all users • 16 browsers • VSS • encrypted output` |
 | [**ZavetSec-NetworkInventory**](https://github.com/zavetsec/ZavetSec-NetworkInventory) | Windows / PS 5.1 | `Network scanner • asset inventory • offline OUI lookup` |
-| [**Invoke-MBHashCheck**](https://github.com/zavetsec/Invoke-MBHashCheck) | Windows / PS 5.1 | `Bulk hash lookup • MalwareBazaar • ThreatFox` |
+| [**Invoke-MBHashCheck**](https://github.com/zavetsec/Invoke-MBHashCheck) | Windows / PS 5.1 | `Hash lists & folder scans • MalwareBazaar • ThreatFox` (host triage: Triage `-HashLookup`) |
 
 ### Hardening
 
@@ -126,10 +125,10 @@ BLUE: tooling
   Email / phishing      ZavetSec-MailInspector
   Linux triage          ZLT
   Active Directory      Invoke-ADSecurityAudit
-  Live connections      ZavetSec-NetworkConnections
+  Live connections      Invoke-ZavetSecTriage (network module)
   Browser forensics     ZavetSec-BrowserHistory
   Network discovery     ZavetSec-NetworkInventory
-  Hash intel            Invoke-MBHashCheck
+  Hash intel            Invoke-ZavetSecTriage -HashLookup, Invoke-MBHashCheck (lists)
   Hardening (Windows)   ZavetSec-Harden
   Hardening (Ubuntu)    harden-ubuntu
 

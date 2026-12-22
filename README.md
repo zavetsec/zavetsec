@@ -36,7 +36,7 @@
 
 - **Purple by design:** attack techniques paired with the telemetry and detections that expose them
 - **Single file:** one script or one HTML page, run and done
-- **Offline by default:** online lookups run only on an explicit switch (`-GeoIP`, `-HashLookup`, `-OnlineOui`, `--online`), or in a tool whose whole job is one (Invoke-MBHashCheck)
+- **Offline by default:** online lookups run only on an explicit switch (`-GeoIP`, `-HashLookup`, `--online`), or in a tool whose whole job is one (Invoke-MBHashCheck)
 - **Self-contained reports:** one HTML file, no CDN, no web fonts, no external requests; CI fails if a report tries to load anything
 - **Reversible where it matters:** hardening tools back up before they change and roll back on request
 - **Checked on every push:** PowerShell 5.1 parser + PSScriptAnalyzer, ShellCheck, Ruff
@@ -55,7 +55,6 @@
 | [**ZLT**](https://github.com/zavetsec/ZLT) | Linux / Bash | `Linux triage • 13 modules • 42 rules • single command` |
 | [**Invoke-ADSecurityAudit**](https://github.com/zavetsec/Invoke-ADSecurityAudit) | Windows / PS 5.1 | `Active Directory audit • read-only • findings • remediation` |
 | [**ZavetSec-BrowserHistory**](https://github.com/zavetsec/ZavetSec-BrowserHistory) | Windows / PS 5.1 | `Browser forensics • all users • 16 browsers • VSS • encrypted output` |
-| [**ZavetSec-NetworkInventory**](https://github.com/zavetsec/ZavetSec-NetworkInventory) | Windows / PS 5.1 | `Network scanner • asset inventory • offline OUI lookup` |
 | [**Invoke-MBHashCheck**](https://github.com/zavetsec/Invoke-MBHashCheck) | Windows / PS 5.1 | `Hash lists & folder scans • MalwareBazaar • ThreatFox` (host triage: Triage `-HashLookup`) |
 
 ### Hardening
@@ -93,17 +92,6 @@ Self-contained HTML references, built to **understand the attacks worth defendin
 
 ---
 
-## `>_ in the lab`
-
-Not public yet. Watch this profile.
-
-- **Rosetta:** detection codex. Each ATT&CK technique as attack command → telemetry → Sigma, SPL, KQL and Elastic rules
-- **SOC L2 IR checklists:** 13 incident cards for the first 15 minutes and beyond (RU)
-- **CSFKit:** running a SOC on NIST CSF 2.0, with maturity self-assessment and a detection coverage map
-- **SOCMetrics:** SOC KPI and SLA metrics from incident data
-
----
-
 ## `>_ design standard`
 
 Everything ZavetSec ships shares one output format:
@@ -127,7 +115,6 @@ BLUE: tooling
   Active Directory      Invoke-ADSecurityAudit
   Live connections      Invoke-ZavetSecTriage (network module)
   Browser forensics     ZavetSec-BrowserHistory
-  Network discovery     ZavetSec-NetworkInventory
   Hash intel            Invoke-ZavetSecTriage -HashLookup, Invoke-MBHashCheck (lists)
   Hardening (Windows)   ZavetSec-Harden
   Hardening (Ubuntu)    harden-ubuntu

@@ -62,7 +62,7 @@
 | Tool | Platform | Capability |
 |------|----------|------------|
 | [**ZavetSec-Harden**](https://github.com/zavetsec/ZavetSec-Harden) | Windows / PS 5.1 | `CIS / DISA STIG / MS Baseline • 130+ controls • workstation, server, DC • audit / apply / rollback • EN/RU report` |
-| [**harden-ubuntu**](https://github.com/zavetsec/harden-ubuntu) | Linux / Bash | `Ubuntu 20.04–24.04 • CIS/STIG-aligned • dry-run by default • compliance score • one-command rollback • role profiles` |
+| [**harden-ubuntu**](https://github.com/zavetsec/harden-ubuntu) | Linux / Bash | `Ubuntu 20.04–26.04 • CIS/STIG-aligned • dry-run by default • compliance score • one-command rollback • role profiles` |
 
 ### Personal security
 

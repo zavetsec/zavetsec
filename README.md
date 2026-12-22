@@ -54,7 +54,7 @@
 | [**ZavetSec-MailInspector**](https://github.com/zavetsec/ZavetSec-MailInspector) | Any / Python 3.8+ | `.eml / .msg • SPF/DKIM/DMARC • URLs + attachments • quishing (QR) • recursive archives • RU/EN` |
 | [**ZLT**](https://github.com/zavetsec/ZLT) | Linux / Bash | `Linux triage • 13 modules • 42 rules • single command` |
 | [**Invoke-ADSecurityAudit**](https://github.com/zavetsec/Invoke-ADSecurityAudit) | Windows / PS 5.1 | `Active Directory audit • read-only • findings • remediation` |
-| [**ZavetSec-BrowserHistory**](https://github.com/zavetsec/ZavetSec-BrowserHistory) | Windows / PS 5.1 | `Browser forensics • all users • 16 browsers • VSS • encrypted output` |
+| [**ZavetSec-BrowserHistory**](https://github.com/zavetsec/ZavetSec-BrowserHistory) | Windows / PS 5.1 | `Browser forensics • all users • 16 browsers • VSS • AES-256 output with 7-Zip` |
 | [**Invoke-MBHashCheck**](https://github.com/zavetsec/Invoke-MBHashCheck) | Windows / PS 5.1 | `Hash lists & folder scans • MalwareBazaar • ThreatFox` (host triage: Triage `-HashLookup`) |
 
 ### Hardening
